@@ -137,7 +137,7 @@ const seed={products:[
 {id:6,name:'Bridal Lehenga Set',cat:'Designer',unit:'set',price:4800,stock:6,c:'linear-gradient(135deg,#8a1c1c,#e0a13a)',desc:'Heavy work bridal material.',setInfo:'Each set: 3m blouse + 4m lehenga + 2.5m dupatta'}],
 cats:['Cotton','Silk','Designer','Embroidery'],cart:[],wish:[],orders:[],users:[],user:null,
 coupons:[{code:'ANISHA10',type:'pct',val:10,min:500}],banner:'Festive Sale – 10% off with ANISHA10'};
-let S;try{S=JSON.parse(localStorage.getItem('anisha'))||seed}catch(e){S=seed}const DEF={url:'https://script.google.com/macros/s/AKfycbyD99k7mfWn-oIfVQrX5Pz-wGtCwjOAW0EoIn7i_0yXGJeYbcO6nINH7Mmwuo5V3FLE/exec',token:'Anisha-Customer-786',gid:'PASTE_CLIENT_ID_HERE'}; // when hosting: paste your Apps Script Web App URL and customer TOKEN here
+let S;try{S=JSON.parse(localStorage.getItem('anisha'))||seed}catch(e){S=seed}const DEF={url:'https://script.google.com/macros/s/AKfycbyD99k7mfWn-oIfVQrX5Pz-wGtCwjOAW0EoIn7i_0yXGJeYbcO6nINH7Mmwuo5V3FLE/exec',token:'Anisha-Customer-786',gid:'220950717669-10utd1aojm2e07nkhi57i8fo8648ius6.apps.googleusercontent.com'}; // when hosting: paste your Apps Script Web App URL and customer TOKEN here
 S.bimgs=S.bimgs||[];if(!S.banners)S.banners=S.bimgs.map(img=>({img,title:'',sub:'',btn:'',link:''}));S.tgimg=S.tgimg||{};S.tgm=S.tgm||{};S.cfg=S.cfg||{};for(const k in DEF)if(!S.cfg[k])S.cfg[k]=DEF[k];
 const save=()=>{try{localStorage.setItem('anisha',JSON.stringify(S))}catch(e){alert('Storage full – screenshot could not be saved')}$('#cc').textContent=S.cart.length||'';$('#wc').textContent=S.wish.length||''};
 const pr=id=>S.products.find(p=>p.id==id),lbl=p=>'/ '+U[p.unit].l;
