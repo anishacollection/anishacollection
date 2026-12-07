@@ -558,7 +558,7 @@ if(SORTK.includes(k)){const so=c.sort||'new';l=l.slice();if(so=='new')l.sort(nw)
 return all?l:l.slice(0,+c.max||8)}
 const secIds=()=>{const c=S.hsec.find(x=>x.id==shopSec);return c?secP(c,1).map(x=>x.id):[]};
 function secView(id){shopSec=id;cat='';q='';if(location.hash=='#shop')route();else go('shop')}
-const secH=()=>S.hsec.filter(c=>c.on).map(c=>{const l=secP(c);if(!l.length)return'';return `<div class="hsec"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-end"><div><h2 style="margin:0">${esc(c.t)}</h2>${c.s?`<small class="mu">${esc(c.s)}</small>`:''}</div><a class="vall" onclick="secView('${c.id}')">View all \u203a</a></div><div class="srow">${l.map(card).join('')}</div></div>`}).join('');
+const secH=()=>S.hsec.filter(c=>c.on).map(c=>{const l=secP(c);if(!l.length)return'';return `<div class="hsec"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-end"><div><h2 style="margin:0">${esc(c.t)}</h2>${c.s?`<small class="mu">${esc(c.s)}</small>`:''}</div><a class="vall" onclick="secView('${c.id}')">View all \u203a</a></div><div class="${c.k=='recent'?'srow':'grid'}">${l.map(card).join('')}</div></div>`}).join('');
 function hsSet(i,k,v){S.hsec[i][k]=v;save();pushSite()}
 function hsMv(i,d){const j=i+d;if(j<0||j>=S.hsec.length)return;[S.hsec[i],S.hsec[j]]=[S.hsec[j],S.hsec[i]];save();pushSite();route()}
 function hsDel(i){if(!confirm('Delete the section "'+S.hsec[i].t+'"?'))return;S.hsec.splice(i,1);save();pushSite();route()}
